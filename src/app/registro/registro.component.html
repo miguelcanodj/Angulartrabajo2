@@ -1,0 +1,48 @@
+<div class="container">
+  <h2>Formulario de Registro</h2>
+
+  <form [formGroup]="registroForm" (ngSubmit)="onSubmit()">
+
+    <!-- Nombre -->
+    <div class="field">
+      <label for="nombre">Nombre</label>
+      <input id="nombre" type="text" formControlName="nombre" />
+      <div class="error" *ngIf="f['nombre'].touched && f['nombre'].invalid">
+        <small *ngIf="f['nombre'].errors?.['required']">El nombre ess requerido.</small>
+        <small *ngIf="f['nombre'].errors?.['minlength']">Minimo 2 caracteres.</small>
+      </div>
+    </div>
+
+    <!-- Apellido -->
+    <div class="field">
+      <label for="apellido">Apellido</label>
+      <input id="apellido" type="text" formControlName="apellido" />
+      <div class="error" *ngIf="f['apellido'].touched && f['apellido'].invalid">
+        <small *ngIf="f['apellido'].errors?.['required']">El apellido es requerido.</small>
+        <small *ngIf="f['apellido'].errors?.['minlength']">Minimo 2 caracteres.</small>
+      </div>
+    </div>
+
+    <!-- Email -->
+    <div class="field">
+      <label for="email">Email</label>
+      <input id="email" type="email" formControlName="email" />
+      <div class="error" *ngIf="f['email'].touched && f['email'].invalid">
+        <small *ngIf="f['email'].errors?.['required']">El email es requerido.</small>
+        <small *ngIf="f['email'].errors?.['email']">Formato de email inválido.</small>
+      </div>
+    </div>
+
+    <!-- Contraseña -->
+    <div class="field">
+      <label for="contrasena">Contraseña</label>
+      <input id="contrasena" type="password" formControlName="contrasena" />
+      <div class="error" *ngIf="f['contrasena'].touched && f['contrasena'].invalid">
+        <small *ngIf="f['contrasena'].errors?.['required']">La contraseña es requerida.</small>
+        <small *ngIf="f['contrasena'].errors?.['minlength']">Minimo 6 caracteres.</small>
+      </div>
+    </div>
+
+    <button type="submit" [disabled]="registroForm.invalid">Registrar</button>
+  </form>
+</div>
